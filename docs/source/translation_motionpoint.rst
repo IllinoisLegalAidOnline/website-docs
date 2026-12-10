@@ -1,15 +1,12 @@
 ===============================
-Tagging for Motionpoint
+Motionpoint
 ===============================
 
-In content
-================
+Ignore for translation in content
+====================================
 
 In content, we sometimes have strings that we do not want to have Motionpoint change. The most common use case is in Easy Forms where we want the English title to appear next to the translated Spanish title.
 
-
-To tag content
-=================
 To tell Motionpoint to ignore text and render as is:
 
 * Highlight the text you want Motionpoint to ignore
@@ -30,11 +27,67 @@ When rendered on the front end, the <span class="Spanish"> tags will be replaced
    <!-- mp_trans_add
      <span>The text you want ignored</span> -->
     <!-- mp_trans_disable_end --> “
+    
+.. note:: This can be used for both English and Spanish text; the text will not be translated and will display on the Spanish site as-is.
 
+Removing, adding, and translating via Motionpoint Directive Tags
+====================================================================
+
+Images
+===========
+
+Images with text that must be translated have two options:
+
+* If they are expected to change regularly (such as screenshots), these should be done in CKeditor using appropriate tagging.
+* If they are expected to be static, ask Yaima to create a ticket with Motionpoint to translate the images.
+
+Javascript
+============
+
+Text that resides in a Javascript file, such as placeholders, can not be directly translated by Motionpoint. These will not appear available in LiveEdit. Ask Yaima to create a ticket with Motionpoint to translate.
+
+Dynamic Text
+==============
+Dynamic text, such as those in forms in Get Legal Help, or that can't be easily crawled by Motionpoint, such as user-specific summary pages on Debt Help Illinois require extra work.
+
+To expose to Motionpoint:
+* Copy and paste the HTML into a basic page
+* Open the basic page so Motionpoint picks it up
+* This should allow Motionpoint to translate the segments and pick them back up on dynamic pages.
+
+.. note:: If after 48 hours, the translations are still not there, ask Yaima to open a ticket with Motionpoint to translate the basic page.
+
+
+In Code
+==========
+
+To remove an element from appearing on Spanish, it should be wrapped in the remove directive.
+.. code:: html
+   <!-- mp_trans_remove_start -->
+        HTML to remove
+   <!-- mp_trans_remove_end -->
+
+To add an element to display on Spanish only, and not be translated, wrap it in a disable directive and translation add directive.
+
+.. code:: html
+   <!-- mp_trans_disable_start -->
+   <!-- mp_trans_add    
+       HTML to add but not translate
+    -->
+   <!-- mp_trans_disable_end -->
+
+To add an element to display on Spanish only, and expose it for translation, wrap it in the translation add directive.
+
+.. code:: html
+   <!-- mp_trans_add    
+       HTML to add but not translate
+    -->
 
 
 Controlling Block Visibility by Language (Motionpoint)
 ========================================================
+
+.. warning:: This can be sketchy in how it works.
 
 Some blocks should only appear on the English site, and others only on the Spanish site. You can now control this directly in the block layout UI — no developer needed.
 
