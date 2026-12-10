@@ -8,5 +8,6 @@ Account Management
    :caption: Contents:
 
    account_admin
+   user-sync
    account_dashboards
    account_services
